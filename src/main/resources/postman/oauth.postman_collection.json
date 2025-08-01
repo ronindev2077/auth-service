@@ -1,0 +1,450 @@
+{
+	"info": {
+		"_postman_id": "4fd71bb3-b829-4f04-a328-4f763c7162dc",
+		"name": "oauth",
+		"description": "# 🚀 Get started here\n\nThis template guides you through CRUD operations (GET, POST, PUT, DELETE), variables, and tests.\n\n## 🔖 **How to use this template**\n\n#### **Step 1: Send requests**\n\nRESTful APIs allow you to perform CRUD operations using the POST, GET, PUT, and DELETE HTTP methods.\n\nThis collection contains each of these [request](https://learning.postman.com/docs/sending-requests/requests/) types. Open each request and click \"Send\" to see what happens.\n\n#### **Step 2: View responses**\n\nObserve the response tab for status code (200 OK), response time, and size.\n\n#### **Step 3: Send new Body data**\n\nUpdate or add new data in \"Body\" in the POST request. Typically, Body data is also used in PUT request.\n\n```\n{\n    \"name\": \"Add your name in the body\"\n}\n\n ```\n\n#### **Step 4: Update the variable**\n\nVariables enable you to store and reuse values in Postman. We have created a [variable](https://learning.postman.com/docs/sending-requests/variables/) called `base_url` with the sample request [https://postman-api-learner.glitch.me](https://postman-api-learner.glitch.me). Replace it with your API endpoint to customize this collection.\n\n#### **Step 5: Add tests in the \"Scripts\" tab**\n\nAdding tests to your requests can help you confirm that your API is working as expected. You can write test scripts in JavaScript and view the output in the \"Test Results\" tab.\n\n<img src=\"https://content.pstmn.io/fa30ea0a-373d-4545-a668-e7b283cca343/aW1hZ2UucG5n\" alt=\"\" height=\"1530\" width=\"2162\">\n\n## 💪 Pro tips\n\n- Use folders to group related requests and organize the collection.\n    \n- Add more [scripts](https://learning.postman.com/docs/writing-scripts/intro-to-scripts/) to verify if the API works as expected and execute workflows.\n    \n\n## 💡Related templates\n\n[API testing basics](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9a37a28-055b-49cd-8c7e-97494a21eb54&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[API documentation](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=e9c28f47-1253-44af-a2f3-20dce4da1f18&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)  \n[Authorization methods](https://go.postman.co/redirect/workspace?type=personal&collectionTemplateId=31a9a6ed-4cdf-4ced-984c-d12c9aec1c27&sourceTemplateId=ddb19591-3097-41cf-82af-c84273e56719)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "26447133"
+	},
+	"item": [
+		{
+			"name": "/auth/token",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Successful POST request\", function () {",
+							"    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+							"});",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"username\": \"peter\",\n    \"password\": \"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9910/auth/token?username=james&password=123456",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"token"
+					],
+					"query": [
+						{
+							"key": "username",
+							"value": "james"
+						},
+						{
+							"key": "password",
+							"value": "123456"
+						}
+					]
+				},
+				"description": "This is a POST request, submitting data to an API via the request body. This request submits JSON data, and the data is reflected in the response.\n\nA successful POST request typically returns a `200 OK` or `201 Created` response code."
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/token-v1",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-API-KEY",
+						"value": "c1e4cd119f9c4a4ca03144a991393334",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"tenantCode\":\"bugfix_01\",\r\n    \"brandCode\":\"bugfix_01\",\r\n    \"account\":\"xiangcai1232\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9910/auth/token",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/test/testPreAuthorizeUser",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIyNzRhZmNjNzkzMWM0ZWNmYTg2NDkwY2MwNjlkMjlhYSIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJ0ZW5hbnQiOiJlZ3Rlc3QiLCJzdWIiOiJqYW1lcyIsImlhdCI6MTc1MjcxOTg2OSwiZXhwIjoxNzUyNzIzNDY5fQ.h9W2oacVTHBUhnJqDOnzf0knz_hejVvCkhupUDS_fEA8IFATq5PqIs59hSB7qmGlOEXgvHuo1riPC4PO84YHOg6omOTPVti-OpMHpE0DeptH7kSLwF6S0H3FYDfUtlmCUtyN0KpSBwYTAFI5Iiq6h1qR7UuRwxGNBu-3XyrgJjWB-870-t9vECP0qllTUSed4hSw59r3CWQnqkUjntP5QQwVyAfRQMAXl1XisPYHNUa_cDFsr85BGkg9cx34nKuWv4V6lKimb7TM_EGGmRO52IcwTi2PK8bi6_sfbp4nHGLJvr7rLc6g2YYeURRfk6U4o4jYMcKghhUWopndfDNJOg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9910/test/testPreAuthorizeUser",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"test",
+						"testPreAuthorizeUser"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/testBlackUser",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIyNzRhZmNjNzkzMWM0ZWNmYTg2NDkwY2MwNjlkMjlhYSIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJzY29wZSI6WyJ1c2VyX3dyaXRlIiwidXNlcl9yZWQiXSwidGVuYW50IjoiZWd0ZXN0Iiwic3ViIjoiamFtZXMiLCJpYXQiOjE3NTEyNzE3NTMsImV4cCI6MTc1MTI3NTM1M30.IvmznmV_WQJKsfb0rKtcC99dDqEGHdURQ0-_VZkMD9G2M4u1uVsBQp6PPwh2MiqbkBpax1dzrUup1qtvrybLoYBil-ZuYl_mUvuj-1W3nd7eAtQtacw7o8FCxeelHWBAzGHyvjZMTEJReUeOug-5Pok4ji-cmwmza7BQj-QZi8VDQkjyHc1cEqVBqR3NYHdSyPnh3dAXWU-ZrLmshui97q5o_9gYzJUiXIXW0kDMr5ppqhaELWzgqph54q-VIbfY2mRagtGaJlfrN4RkpRiNoHgu45HHaDi6ogz6lYID1iEHs0tqbPW2p7ZqFXEzhu7dKcBaCMD3oOH4stENjugOXA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9910/auth/testBlackUser?uid=274afcc7931c4ecfa86490cc069d29aa",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"testBlackUser"
+					],
+					"query": [
+						{
+							"key": "uid",
+							"value": "274afcc7931c4ecfa86490cc069d29aa"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/logout",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIwMTk4NTAxOC1mN2FiLTc1NzAtODgwOC03MGE5MDFmNGI5NDQiLCJ1c2VyaW5mbyI6eyJpZCI6IjAxOTg1MDE4LWY3YWItNzU3MC04ODA4LTcwYTkwMWY0Yjk0NCIsInRlbmFudENvZGUiOiJidWdmaXhfMDEiLCJicmFuZENvZGUiOiJidWdmaXhfMDEiLCJ1c2VybmFtZSI6InhpYW5nY2FpMTIzMiIsIm5pY2tuYW1lIjoieGlhbmdjYWkxMjQ0NDQ0NDMyIiwiZ2VuZGVyIjoxLCJhdmF0YXIiOiJzdHJpbmciLCJtb2JpbGUiOiIxMjM0NTY3ODkiLCJlbWFpbCI6InRlc3RAZ21haWwuY29tIiwidXNlclR5cGUiOjEsImFnZW50QWNjb3VudCI6ImJ1Z2ZpeF8wMSIsInN0YXR1cyI6IjAifSwic3ViIjoiYnVnZml4XzAxOmJ1Z2ZpeF8wMTp4aWFuZ2NhaTEyMzIiLCJpYXQiOjE3NTM3NTM5NTcsImV4cCI6MTc1Mzc1NzU1N30.DcAmCcPPMt_ydA9X7AZIYd-Gr6V-oLOGXIoaOcGgaYCi7pIRJVZOx-GBWDnD2iEW9nd_tleul9us4WyQYN2NGgzbv1sGSz_x_K4b5aD-vI6IqQwIzLQdKIisvwQmhHli5jQsBjIyCEuhextHrYbpovUKLIvNwJ9fCZl0TMDDxttBDKhq2CRtu5PG53A8VgL5lgkIa05G2nObndxZZxKqDq2k8HMbPRsT-rY4AubB45sSnjaw-VCBYFr1kghcfqYSd-GI9A18tajB9JxPqaeQPtzQKOMYpJaXeEt4aJtJhyHPXFX2niZcWmLudV8bCbHUZIWoc6tIqSYpBYbcYQp3OQ",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9910/auth/logout",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"logout"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/refresh",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "refreshToken",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIwMTk4NTAxOC1mN2FiLTc1NzAtODgwOC03MGE5MDFmNGI5NDQiLCJ1c2VyaW5mbyI6eyJpZCI6IjAxOTg1MDE4LWY3YWItNzU3MC04ODA4LTcwYTkwMWY0Yjk0NCIsInRlbmFudENvZGUiOiJidWdmaXhfMDEiLCJicmFuZENvZGUiOiJidWdmaXhfMDEiLCJ1c2VybmFtZSI6InhpYW5nY2FpMTIzMiIsIm5pY2tuYW1lIjoieGlhbmdjYWkxMjQ0NDQ0NDMyIiwiZ2VuZGVyIjoxLCJhdmF0YXIiOiJzdHJpbmciLCJtb2JpbGUiOiIxMjM0NTY3ODkiLCJlbWFpbCI6InRlc3RAZ21haWwuY29tIiwidXNlclR5cGUiOjEsImFnZW50QWNjb3VudCI6ImJ1Z2ZpeF8wMSIsInN0YXR1cyI6IjAifSwic3ViIjoiYnVnZml4XzAxOmJ1Z2ZpeF8wMTp4aWFuZ2NhaTEyMzIiLCJpYXQiOjE3NTM4Mzg5ODQsImV4cCI6MTc1MzkyNTM4NH0.eTcnYHpZ2V7oB7gxoY-QMkwUBRFwZ3d9EVuAMDdfTRH1QjdF7v48DZdOS2ALFMzE1x1PmHK5m6POcdQ80y4aJtP0w_mb9FMZhknDl_2qEgOOK_xqZpvHpDT2xZjn6YlnftVpC5PU56xpcEHXasVYMyu5FX9YRLLo3YXWT4IOPzTMNShH5_WUP-AuXTSg3llIa8Ke6vRVTfL6SI-vhyIMvRpqgjasuyFalxky38EjjoJp59efBqVfOlNBAaL6F1kgmwMDrT2dOvcE5cpguaOIt6TVp6X-CPo6ZFLCiAZTSgeJ6htYYZC19RFjgvFLVYJIRH8TPcyv48v344EqNF9Mcw",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:9910/auth/refresh",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"refresh"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/checkAccessToken",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIyNzRhZmNjNzkzMWM0ZWNmYTg2NDkwY2MwNjlkMjlhYSIsInJvbGVzIjpbIlJPTEVfVVNFUiJdLCJ0ZW5hbnQiOiJlZ3Rlc3QiLCJzdWIiOiJqYW1lcyIsImlhdCI6MTc1MjY1NzM1MywiZXhwIjoxNzUyNjYwOTUzfQ.HESWSqco67wZPe0khRPPCANq5aYZKi5YQklSWunkRsMB1-9miQwSUPQ_BCZ8LJ1k9_J1OvrotIrjYrEQq8Do3v480VnmVKC_J-vwdooKeFvcOiC1OAl0NYdbHQ36WUu6MSWD097piNRMtC0Jatx3ly6VA1Jnem-JPxFwpB3WdemLFG1avswxArmCmyaOnJOb5VG2_08NyFnDM1JH2ZKZdvKgKe8WHsDfj7USjo0q3h1jr1hysIXc9wdjCjNnf43Szt0gGUMBZY3cV97HNGuar5CCq8Zr4VnGGRBFNs8aw7Ubehx1oacqq9BYOR2372WY8rsL7kWTaJlVCVNvs9268g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:9910/auth/checkAccessToken",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"checkAccessToken"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/registerChatUser",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n\t\"username\": \"test1\",\r\n    \"password\": \"123456\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9910/auth/registerChatUser",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"registerChatUser"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/testBlackUser",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIwMTk4NTAxOC1mN2FiLTc1NzAtODgwOC03MGE5MDFmNGI5NDQiLCJ1c2VyaW5mbyI6eyJpZCI6IjAxOTg1MDE4LWY3YWItNzU3MC04ODA4LTcwYTkwMWY0Yjk0NCIsInRlbmFudENvZGUiOiJidWdmaXhfMDEiLCJicmFuZENvZGUiOiJidWdmaXhfMDEiLCJ1c2VybmFtZSI6InhpYW5nY2FpMTIzMiIsIm5pY2tuYW1lIjoieGlhbmdjYWkxMjQ0NDQ0NDMyIiwiZ2VuZGVyIjoxLCJhdmF0YXIiOiJzdHJpbmciLCJtb2JpbGUiOiIxMjM0NTY3ODkiLCJlbWFpbCI6InRlc3RAZ21haWwuY29tIiwidXNlclR5cGUiOjEsImFnZW50QWNjb3VudCI6ImJ1Z2ZpeF8wMSIsInN0YXR1cyI6IjAifSwic3ViIjoiYnVnZml4XzAxOmJ1Z2ZpeF8wMTp4aWFuZ2NhaTEyMzIiLCJpYXQiOjE3NTM3NTQzMTIsImV4cCI6MTc1Mzc1NzkxMn0.TGukXPe0yv0hVZGJq9y7wTHA6A8f6vYjITax_oEnmwvC-buYDQKphvuhInB-JwdyIQ8H5uOOKF4pvcdZSoC66VsNh1RIDdIBrbJsrq11ZFRDP_4RrHa-Bm7r09TG_JIaUdxfkD28hSKfdrVMVkZQgLnTzK2vSuAitJVCuaEVI7ApxUb-WaOX0M5iZMr0kJL-5HmiqoQCB9DFNIbH8JSfoUF9ms3Lbfb5jkZSwH3MB2a6rgH4xK-z1ZvQoIg4gVoO39VZl7-qkR0iBv-CVxWWmjRnXhURSYxZ5ZJSc_VW1ooBNwazw2thd-k6Asa1E5oa7N1tnlp2soyXlDwEr-wtcg",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "uid",
+							"value": "01985018-f7ab-7570-8808-70a901f4b944",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:9910/auth/testBlackUser",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"testBlackUser"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/admin/token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-API-KEY",
+						"value": "c1e4cd119f9c4a4ca03144a991393334",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"account\":\"platform_admin\",\r\n    \"password\":\"admin\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://185.167.13.145:9910/auth/admin/token",
+					"protocol": "http",
+					"host": [
+						"185",
+						"167",
+						"13",
+						"145"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"admin",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "/auth/admin/refresh",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIwMDAwMDAwMC0wMDAwLTcwMDAtOWM2Zi0xNTI3YzgzYTk1MjgiLCJ1c2VyaW5mbyI6eyJpZCI6IjAwMDAwMDAwLTAwMDAtNzAwMC05YzZmLTE1MjdjODNhOTUyOCIsImFjY291bnQiOiJwbGF0Zm9ybV9hZG1pbiIsImFzc2lnbm1lbnRzIjpbeyJpZCI6IjAwMDAwMDAwLTAwMDAtMDcwMC0xYmRjLTgyMGRiZjQ3MDAwMCIsImFkbWluQWNjb3VudCI6InBsYXRmb3JtX2FkbWluIiwicm9sZUNvZGUiOiJQTEFURk9STV9BRE1JTiIsInRlbmFudENvZGUiOiJidWdmaXhfMDYiLCJicmFuZENvZGUiOiJidWdmaXhfMDYiLCJzdGF0dXMiOiJBQ1RJVkUifSx7ImlkIjoiMDAwMDAwMDAtMDAwMC0wNzAwLTFiZGMtODIwZGJmNDdlYzAwIiwiYWRtaW5BY2NvdW50IjoicGxhdGZvcm1fYWRtaW4iLCJyb2xlQ29kZSI6IlBMQVRGT1JNX0FETUlOIiwidGVuYW50Q29kZSI6ImJ1Z2ZpeF8wMiIsImJyYW5kQ29kZSI6ImJ1Z2ZpeF8wMiIsInN0YXR1cyI6IkFDVElWRSJ9LHsiaWQiOiIwMDAwMDAwMC0wMDAwLTA3MDAtMWJkYy04MjBkYmY0N2VjMDUiLCJhZG1pbkFjY291bnQiOiJwbGF0Zm9ybV9hZG1pbiIsInJvbGVDb2RlIjoiUExBVEZPUk1fQURNSU4iLCJ0ZW5hbnRDb2RlIjoiYnVnZml4XzAxIiwiYnJhbmRDb2RlIjoiYnVnZml4XzAxIiwic3RhdHVzIjoiQUNUSVZFIn0seyJpZCI6IjAwMDAwMDAwLTAwMDAtNzAwMS1iZGM4LTIwZGJmNDdlMDAwMCIsImFkbWluQWNjb3VudCI6InBsYXRmb3JtX2FkbWluIiwicm9sZUNvZGUiOiJQTEFURk9STV9BRE1JTiIsInRlbmFudENvZGUiOiJidWdmaXhfMDQiLCJicmFuZENvZGUiOiJidWdmaXhfMDQiLCJzdGF0dXMiOiJBQ1RJVkUifSx7ImlkIjoiMDAwMDAwMDAtMDAwMC03MDAxLWJkYzgtMjBkYmY0N2VjMDAwIiwiYWRtaW5BY2NvdW50IjoicGxhdGZvcm1fYWRtaW4iLCJyb2xlQ29kZSI6IlBMQVRGT1JNX0FETUlOIiwidGVuYW50Q29kZSI6bnVsbCwiYnJhbmRDb2RlIjpudWxsLCJzdGF0dXMiOiJBQ1RJVkUifV19LCJzdWIiOiJwbGF0Zm9ybV9hZG1pbiIsImlhdCI6MTc1Mzg0MDgxNiwiZXhwIjoxNzUzODQ0NDE2fQ.EDEPxSlSkcbSTxCBf2msffFl0gGTagnIlyTYFwjGwb-mVtuIdXuALm7Ao9GUEDoWnJ37JL20T_xWQ9B7U8wjJYUPGYvh-hKvgmpG3J5qn6Z5UodCaZ6NlTLy2c_XLfJJ3qL_nK4bSnByp1RKV_PY1wvT9LEZb-nVUrcb045ic0XkUdvzO5N3POR1Aqyo7eGSstopPmPxvsr4n6P1bOqMOJMOPR6v0zqjPvgnej3mEUMpw2a8zEqd-V3VOYuf3H-iwaA0gf7isUd0ym0Y-zoIgUm2fEaLFSU1uiREo81Y7jVOOSYhBkOWrpQaJCQPLG9JDBFdp2eBRBjDGEyZqf2f6g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"refreshToken\":\"eyJhbGciOiJSUzI1NiJ9.eyJ1aWQiOiIwMDAwMDAwMC0wMDAwLTcwMDAtOWM2Zi0xNTI3YzgzYTk1MjgiLCJ1c2VyaW5mbyI6eyJpZCI6IjAwMDAwMDAwLTAwMDAtNzAwMC05YzZmLTE1MjdjODNhOTUyOCIsImFjY291bnQiOiJwbGF0Zm9ybV9hZG1pbiIsImFzc2lnbm1lbnRzIjpbeyJpZCI6IjAwMDAwMDAwLTAwMDAtMDcwMC0xYmRjLTgyMGRiZjQ3MDAwMCIsImFkbWluQWNjb3VudCI6InBsYXRmb3JtX2FkbWluIiwicm9sZUNvZGUiOiJQTEFURk9STV9BRE1JTiIsInRlbmFudENvZGUiOiJidWdmaXhfMDYiLCJicmFuZENvZGUiOiJidWdmaXhfMDYiLCJzdGF0dXMiOiJBQ1RJVkUifSx7ImlkIjoiMDAwMDAwMDAtMDAwMC0wNzAwLTFiZGMtODIwZGJmNDdlYzAwIiwiYWRtaW5BY2NvdW50IjoicGxhdGZvcm1fYWRtaW4iLCJyb2xlQ29kZSI6IlBMQVRGT1JNX0FETUlOIiwidGVuYW50Q29kZSI6ImJ1Z2ZpeF8wMiIsImJyYW5kQ29kZSI6ImJ1Z2ZpeF8wMiIsInN0YXR1cyI6IkFDVElWRSJ9LHsiaWQiOiIwMDAwMDAwMC0wMDAwLTA3MDAtMWJkYy04MjBkYmY0N2VjMDUiLCJhZG1pbkFjY291bnQiOiJwbGF0Zm9ybV9hZG1pbiIsInJvbGVDb2RlIjoiUExBVEZPUk1fQURNSU4iLCJ0ZW5hbnRDb2RlIjoiYnVnZml4XzAxIiwiYnJhbmRDb2RlIjoiYnVnZml4XzAxIiwic3RhdHVzIjoiQUNUSVZFIn0seyJpZCI6IjAwMDAwMDAwLTAwMDAtNzAwMS1iZGM4LTIwZGJmNDdlMDAwMCIsImFkbWluQWNjb3VudCI6InBsYXRmb3JtX2FkbWluIiwicm9sZUNvZGUiOiJQTEFURk9STV9BRE1JTiIsInRlbmFudENvZGUiOiJidWdmaXhfMDQiLCJicmFuZENvZGUiOiJidWdmaXhfMDQiLCJzdGF0dXMiOiJBQ1RJVkUifSx7ImlkIjoiMDAwMDAwMDAtMDAwMC03MDAxLWJkYzgtMjBkYmY0N2VjMDAwIiwiYWRtaW5BY2NvdW50IjoicGxhdGZvcm1fYWRtaW4iLCJyb2xlQ29kZSI6IlBMQVRGT1JNX0FETUlOIiwidGVuYW50Q29kZSI6bnVsbCwiYnJhbmRDb2RlIjpudWxsLCJzdGF0dXMiOiJBQ1RJVkUifV19LCJzdWIiOiJwbGF0Zm9ybV9hZG1pbiIsImlhdCI6MTc1Mzg0MDgxNywiZXhwIjoxNzUzOTI3MjE3fQ.wDKQDr54px7QpCypZsfpi02xDhvpqTg4ytRbMsnSY7Bkys6m6n9fod1eZIqvrV7R2mQYEbKmsWReGy6avqdOYiqL3JZ07lIaVpQMFuUUZBkp8zttIpRyxVhmfyp5gvojDkyMl1v_uthqm1l2jW_J0eMJZnNg2wINezyGcFF2u2QKhX0pPKVAiUCXW4ex3t0zBJXnfN27jIPpzXmIlLDj0kGpA_6J0lXyDEYB2gqMpLhTl87-OyCyW0iOJb71hpZun1lv3gD9EgqyJmZBMQt3d3AMn-Q6NTTNCuLPVQT6DhrX7nVpHrB5SO69PUeZGP4wxknE3_HFLg9_XVTL99EBng\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:9910/auth/admin/refresh",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "9910",
+					"path": [
+						"auth",
+						"admin",
+						"refresh"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "id",
+			"value": "1"
+		},
+		{
+			"key": "base_url",
+			"value": "https://postman-rest-api-learner.glitch.me/"
+		}
+	]
+}

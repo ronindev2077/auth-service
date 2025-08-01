@@ -1,0 +1,4 @@
+# 忽略所有target目錄
+target/
+# 忽略所有.idea目錄
+.idea/
